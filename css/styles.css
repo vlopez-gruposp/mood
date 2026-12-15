@@ -1439,6 +1439,8 @@ html:not(.js) .hw-q, html:not(.js) .hw-tag, html:not(.js) .hw-dot { display: non
   .pf-c1, .pf-c3 { left: -8px; } .pf-c2, .pf-c4 { right: -8px; }
   .pf-c1, .pf-c2 { top: -8px; } .pf-c3, .pf-c4 { bottom: -8px; }
   .pf-rec { right: calc(-8px + 5rem); bottom: calc(100% + 14px); font-size: 0.64rem; }
+  /* en móvil las imágenes de atrás asoman justo encima del visor: el REC y el contador (los puntos ya lo indican) se quitan */
+  .pf-rec, .pf-count { display: none; }
   .pf-count { right: -8px; bottom: calc(100% + 14px); font-size: 0.66rem; }
   .motion .pf-dots { flex-direction: row; top: auto; bottom: calc(max(4svh, 28px) + 48px); right: auto; left: 50%; translate: -50% 0; }
   .motion .pf-dots { gap: 14px; }

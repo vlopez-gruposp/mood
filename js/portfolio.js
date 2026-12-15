@@ -137,6 +137,7 @@
       c.prev = c.slots.slice(); c.sw0 = 0; c.pick = -1;
     });
     const SWAP_MS = 520;
+    const DIM = (slot) => [1, 0.7, 0.5][slot] ?? 0.5;
     // pose de un puesto: [x %, y px, giro, escala]. Puesto 0 = al frente; impares a la izquierda, pares a la derecha
     function pose(c, slot, fan) {
       const sd = slot % 2 ? -1 : 1, d = Math.ceil(slot / 2);
@@ -146,10 +147,13 @@
         return [o * 104 * k * fan, 0, o * (6 * fan + 3 * (1 - fan)), k * lerp(0.94, 1, fan) * (slot ? 1 : lerp(1, 1.05, fan))];
       }
       if (!slot) return [0, 0, 0, 1];
-      // en móvil no caben a los lados: suben a una fila de miniaturas sobre la principal (enteras, sin cortes)
+      // en móvil no caben a los lados: quedan detrás de la principal, más chicas, algo más arriba y giradas,
+      // como si estuvieran más al fondo (la segunda, todavía más atrás). Se ven a medias y se pueden tocar.
       if (G.mob) {
-        const k = 0.46, up = G.vf.h * (1 + k) / 2 + G.vf.h * 0.22;
-        return [sd * 24.6 * fan + slot * 3 * (1 - fan), -up * fan - slot * 8 * (1 - fan), sd * 1.5 * fan, lerp(0.96, k, fan)];
+        // sin pasar nunca por encima del título "Portafolio" (en pantallas bajas se juntan un poco)
+        const far = slot > 1, k = far ? 0.68 : 0.76, H = G.vf.h, upFar = Math.min(H * 0.8, G.room - H * 0.46);
+        const up = far ? upFar : Math.min(H * 0.6, upFar - H * 0.14);
+        return [sd * (far ? 15 : 12) * fan + slot * 3 * (1 - fan), -up * fan - slot * 8 * (1 - fan), sd * (far ? 12 : 9) * fan, lerp(0.96, k, fan)];
       }
       return [sd * d * (G.mob ? 16 : 34) * fan + slot * 3 * (1 - fan), -slot * 8 * (1 - fan), sd * 6 * fan, lerp(0.96, G.mob ? 0.9 : 0.8, fan)];
     }
@@ -194,6 +198,8 @@
       const navh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navh')) || 70;
       G.hBig = { x: (W - hw) / 2, y: (H - hh) / 2 };
       G.hSmall = { x: G.mob ? 20 : pad, y: navh + H * 0.01, s: G.mob ? 0.34 : 0.22 };
+      // espacio libre entre el título ya encogido y el centro de la imagen (para las capas de atrás en móvil)
+      G.room = G.vf.y + G.vf.h / 2 - (G.hSmall.y + hh * G.hSmall.s) - 18;
       cards.forEach((c) => { c.vis = null; c.bvis = null; });
       G.ready = true;
     }
@@ -275,7 +281,9 @@
             const lift = j === c.pick && q < 1 ? Math.sin(Math.PI * q) : 0;   // la elegida sube un poco al cruzar
             const x = lerp(a[0], b[0], q), y = lerp(a[1], b[1], q) - lift * 14, r = lerp(a[2], b[2], q), sc = lerp(a[3], b[3], q) * (1 + lift * 0.05);
             const z = j === c.pick && q < 1 ? 30 : 10 - (q < 0.5 ? c.prev[j] : c.slots[j]);
-            st(l, `z-index:${z};transform:translate3d(${f1(x)}%,${f1(y)}px,0) rotate(${r.toFixed(2)}deg) scale(${f3(sc)})`);
+            // en móvil, cuanto más al fondo, más oscura (refuerza la profundidad)
+            const dim = G.mob && c.stack ? lerp(1, lerp(DIM(c.prev[j]), DIM(c.slots[j]), q), fan) : 0;
+            st(l, `z-index:${z};transform:translate3d(${f1(x)}%,${f1(y)}px,0) rotate(${r.toFixed(2)}deg) scale(${f3(sc)})` + (dim ? `;filter:brightness(${f3(dim)})` : ''));
             const alt = c.slots[j] !== 0 && on;
             if (alt !== l.alt) { l.alt = alt; l.classList.toggle('is-alt', alt); }
           });
