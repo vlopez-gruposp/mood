@@ -151,9 +151,9 @@
       // como si estuvieran más al fondo (la segunda, todavía más atrás). Se ven a medias y se pueden tocar.
       if (G.mob) {
         // sin pasar nunca por encima del título "Portafolio" (en pantallas bajas se juntan un poco)
-        const far = slot > 1, k = far ? 0.68 : 0.76, H = G.vf.h, upFar = Math.min(H * 0.8, G.room - H * 0.46);
-        const up = far ? upFar : Math.min(H * 0.6, upFar - H * 0.14);
-        return [sd * (far ? 15 : 12) * fan + slot * 3 * (1 - fan), -up * fan - slot * 8 * (1 - fan), sd * (far ? 12 : 9) * fan, lerp(0.96, k, fan)];
+        const far = slot > 1, k = far ? 0.68 : 0.76, H = G.vf.h, upFar = Math.min(H * 0.9, G.room - H * 0.44);
+        const up = far ? upFar : Math.min(H * 0.7, upFar - H * 0.16);
+        return [sd * (far ? 15 : 12) * fan + slot * 3 * (1 - fan), -up * fan - slot * 8 * (1 - fan), sd * (far ? 8 : 6) * fan, lerp(0.96, k, fan)];
       }
       return [sd * d * (G.mob ? 16 : 34) * fan + slot * 3 * (1 - fan), -slot * 8 * (1 - fan), sd * 6 * fan, lerp(0.96, G.mob ? 0.9 : 0.8, fan)];
     }
@@ -244,6 +244,8 @@
           if (s >= 0) {
             // en la fila: hacia el fondo, alternando a cada lado, ligeramente girada
             z = -s * G.Z; x = c.alt * G.XS * s; y = G.YS * s; rz = c.alt * s * 4; ry = -c.alt * s * 14;
+            // en móvil no esperan a los costados (se cortaban): esperan detrás, un poco más arriba y apenas giradas
+            if (G.mob) { x = c.alt * W * 0.1 * s; y = -H * 0.2 * s; rz = c.alt * s * 5; ry = -c.alt * s * 6; }
             op = 1 - seg(s, 1.6, 2.6) - (s > 0.05 ? 0.35 * seg(s, 0.05, 1) : 0);
             if (!G.mob) blur = seg(s, 0.25, 2.2) * 6;
           } else {
