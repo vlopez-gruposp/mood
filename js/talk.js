@@ -324,3 +324,15 @@
     if (!keepView) { done.hidden = true; form.hidden = false; }
   }
 })();
+
+/* En móvil, al llegar al cierre (que ya tiene su propio botón "Hablemos"), el botón flotante se aparta
+   para no quedar pegado al pie (Lima · Bogotá · Panamá / ©). */
+(() => {
+  const cta = document.querySelector('.cp-e');
+  if (!cta || !('IntersectionObserver' in window)) return;
+  const narrow = matchMedia('(max-width: 1023px)');
+  let seen = false;
+  const sync = () => document.documentElement.classList.toggle('talk-away', narrow.matches && seen);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }, { threshold: 0.01 }).observe(cta);
+  narrow.addEventListener?.('change', sync);
+})();

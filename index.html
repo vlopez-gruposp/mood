@@ -71,6 +71,7 @@
     <nav class="nav-links" aria-label="Principal">
       <a href="#top" class="nav-home" data-i18n="nav.home">Inicio</a>
       <a href="#servicios" data-i18n="nav.services">Servicios</a>
+      <a href="#portafolio" data-i18n="nav.portfolio">Portafolio</a>
       <a href="#historia" data-i18n="nav.process">Proceso</a>
       <a href="#nosotros" data-i18n="nav.about">Nosotros</a>
       <a href="#clientes" data-i18n="nav.clients">Clientes</a>
@@ -83,7 +84,8 @@
         <span data-i18n="nav.cta">Hablemos</span>
       </a>
       <button class="nav-burger" type="button" aria-expanded="false" aria-controls="mobile-menu" data-i18n-attr="aria-label:nav.menu" aria-label="Menú">
-        <span></span><span></span>
+        <span class="nb-label" aria-hidden="true"><span data-i18n="nav.menuOpen">Menú</span><span data-i18n="nav.menuClose">Cerrar</span></span>
+        <span class="nb-dot" aria-hidden="true"><i></i><i></i></span>
       </button>
     </div>
   </header>
@@ -91,19 +93,26 @@
   <!-- Indicador de scroll: aparece solo si te detienes un momento; se va al deslizar -->
   <div class="scroll-hint" aria-hidden="true"><span class="sh-t"></span><i></i></div>
 
+  <!-- Menú móvil: una ola verde abre paso al panel; cada palabra sube desde su propia línea -->
+  <i class="mm-wave" aria-hidden="true"></i>
   <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-    <nav aria-label="Móvil">
-      <a href="#top" style="--i:0" data-i18n="nav.home">Inicio</a>
-      <a href="#servicios" style="--i:1" data-i18n="nav.services">Servicios</a>
-      <a href="#historia" style="--i:2" data-i18n="nav.process">Historia</a>
-      <a href="#nosotros" style="--i:3" data-i18n="nav.about">Nosotros</a>
-      <a href="#clientes" style="--i:4" data-i18n="nav.clients">Clientes</a>
-      <a href="contacto.html" style="--i:5" class="is-accent" data-contact data-i18n="nav.cta">Hablemos</a>
+    <div class="mm-marquee" aria-hidden="true"><p><span>Make more important</span><i></i><span>Live happy</span><i></i><span>Stay hungry</span><i></i><span>Make more important</span><i></i><span>Live happy</span><i></i><span>Stay hungry</span><i></i></p></div>
+    <nav class="mm-nav" aria-label="Móvil">
+      <a href="#top" style="--i:0"><span class="mm-n">01</span><span class="mm-l"><span data-i18n="nav.home">Inicio</span></span><i class="mm-ar" aria-hidden="true">→</i></a>
+      <a href="#servicios" style="--i:1"><span class="mm-n">02</span><span class="mm-l"><span data-i18n="nav.services">Servicios</span></span><i class="mm-ar" aria-hidden="true">→</i></a>
+      <a href="#portafolio" style="--i:2"><span class="mm-n">03</span><span class="mm-l"><span data-i18n="nav.portfolio">Portafolio</span></span><i class="mm-ar" aria-hidden="true">→</i></a>
+      <a href="#historia" style="--i:3"><span class="mm-n">04</span><span class="mm-l"><span data-i18n="nav.process">Historia</span></span><i class="mm-ar" aria-hidden="true">→</i></a>
+      <a href="#nosotros" style="--i:4"><span class="mm-n">05</span><span class="mm-l"><span data-i18n="nav.about">Nosotros</span></span><i class="mm-ar" aria-hidden="true">→</i></a>
+      <a href="#clientes" style="--i:5"><span class="mm-n">06</span><span class="mm-l"><span data-i18n="nav.clients">Clientes</span></span><i class="mm-ar" aria-hidden="true">→</i></a>
     </nav>
-    <div class="mobile-menu-foot">
-      <a href="https://www.instagram.com/mood.advertising" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.linkedin.com/company/moodagenciacreativa/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.facebook.com/moodper" target="_blank" rel="noopener">Facebook</a>
+    <div class="mm-foot">
+      <a href="contacto.html" class="btn mm-cta" data-contact><span data-i18n="nav.cta">Hablemos</span><span class="btn-arrow" aria-hidden="true">→</span></a>
+      <div class="mm-social">
+        <a href="https://www.instagram.com/mood.advertising" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/company/moodagenciacreativa/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.facebook.com/moodper" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <p class="mm-loc"><span class="mm-time"></span> Lima · Bogotá · Panamá</p>
     </div>
   </div>
 
@@ -244,13 +253,13 @@
                   <p class="ui-h">MAKE MORE<br>IMPORTANT<b>.</b></p>
                   <span class="ui-l"></span><span class="ui-l ui-l2"></span>
                   <span class="ui-cta"><i></i></span>
-                  <div class="ui-media"><svg viewBox="44 60 178 118"><use href="#iso"/></svg></div>
+                  <div class="ui-media"><video class="ui-vid" muted loop playsinline preload="none" poster="assets/software/soft-anditech-poster.webp" disablepictureinpicture disableremoteplayback><source src="assets/software/soft-anditech.mp4" type="video/mp4"><source src="assets/software/soft-anditech.webm" type="video/webm"></video></div>
                   <div class="ui-feats"><span><i></i></span><span><i></i></span><span><i></i></span></div>
                   <span class="ui-tag ui-tag-web" data-i18n="s1.t1">Desarrollo web</span>
                 </div>
                 <div class="ui-phone">
                   <span class="ui-ph-notch"></span>
-                  <div class="ui-ph-img"><svg viewBox="44 60 178 118"><use href="#iso"/></svg></div>
+                  <div class="ui-ph-img"><video class="ui-vid" muted loop playsinline preload="none" poster="assets/software/soft-agrovalue-poster.webp?v=2" disablepictureinpicture disableremoteplayback><source src="assets/software/soft-agrovalue.mp4?v=2" type="video/mp4"><source src="assets/software/soft-agrovalue.webm?v=2" type="video/webm"></video></div>
                   <span class="ui-ph-l"></span><span class="ui-ph-l ui-ph-l2"></span>
                   <span class="ui-ph-buy"><i></i><span data-i18n="s1.t3">E-commerce</span></span>
                   <span class="ui-ph-tabs"><i></i><i></i><i class="is-on"></i><i></i></span>
@@ -259,6 +268,9 @@
                 <span class="ui-chip ui-code"><b>&lt;/&gt;</b><span data-i18n="s1.t4">Code Factory</span></span>
                 <span class="ui-chip ui-api"><b>API</b><span data-i18n="s1.t5">Integraciones &amp; APIs</span></span>
                 <span class="ui-chip ui-ds"><span class="ui-toggle"><i></i></span><i class="ui-sw"></i><span data-i18n="s1.t6">Diseño UX/UI</span></span>
+                <span class="ui-chip ui-crm"><b class="ui-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.3c1.6.6 2.7 2.2 3 4.7"/></svg></b><span>CRM</span></span>
+                <span class="ui-chip ui-erp"><b class="ui-ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg></b><span>ERP</span></span>
+                <span class="ui-chip ui-auto"><b class="ui-ic ui-gear"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 0 1-12.2 4.7M5 12a7 7 0 0 1 12.2-4.7"/><path d="M17.5 3.5v4h-4M6.5 20.5v-4h4"/></svg></b><span data-i18n="s1.t9">Automatizaciones</span></span>
                 <svg class="ui-wires" viewBox="0 0 100 100" preserveAspectRatio="none">
                   <path pathLength="1" d="M84 4 C84 13 80 14 79 21"/>
                   <path pathLength="1" d="M15 94 C32 96 52 99 68 91"/>
@@ -293,7 +305,7 @@
               <span class="mk-tag" data-i18n="s3.t1">Social media</span>
             </div>
             <div class="mk-t mk-search"><p class="mk-k">Anuncio · mood.pe</p><b></b><i></i><i></i><span class="mk-tag" data-i18n="s3.t2">Performance marketing</span></div>
-            <div class="mk-t mk-story"><span class="mk-av"><img src="assets/culture/cultura02.webp" alt="" width="131" height="555" loading="lazy" decoding="async"></span><b>@mooders</b><span class="mk-tag" data-i18n="s3.t5">Influencer marketing</span></div>
+            <div class="mk-t mk-story"><span class="mk-av"><span class="mk-av-in"><svg class="mk-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L18.8 12z"/></svg></span><i class="mk-live">LIVE</i><span class="mk-hearts"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span></span><b>@mooders</b><span class="mk-tag" data-i18n="s3.t5">Influencer marketing</span></div>
             <div class="mk-t mk-board"><div class="mk-board-f"><svg viewBox="0 0 669 185"><use href="#wordmark"/></svg></div><span class="mk-legs"></span><span class="mk-tag" data-i18n="s3.t4">Medios ATL / BTL</span></div>
             <div class="mk-core">
               <div class="mk-phone">
@@ -402,7 +414,7 @@
         <div class="sv-video" aria-hidden="true">
           <div class="vd-clip">
             <video class="vd" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback>
-              <source src="assets/video.webm" type="video/webm">
+              <source src="assets/reelmoodServicios-web.mp4" type="video/mp4">
             </video>
             <div class="vd-shade"></div>
           </div>
@@ -428,7 +440,7 @@
             <p class="sc-idx"><b>01</b> / 05 <span class="chip chip-lime" data-i18n="services.priority">Prioridad</span></p>
             <h3 class="sc-title" data-i18n="s1.title">Software &amp; producto digital</h3>
             <p class="sc-text" data-i18n="s1.text"></p>
-            <ul class="sr-only"><li data-i18n="s1.t1"></li><li data-i18n="s1.t2"></li><li data-i18n="s1.t3"></li><li data-i18n="s1.t4"></li><li data-i18n="s1.t5"></li><li data-i18n="s1.t6"></li></ul>
+            <ul class="sr-only"><li data-i18n="s1.t1"></li><li data-i18n="s1.t2"></li><li data-i18n="s1.t3"></li><li data-i18n="s1.t4"></li><li data-i18n="s1.t5"></li><li data-i18n="s1.t6"></li><li data-i18n="s1.t7"></li><li data-i18n="s1.t8"></li><li data-i18n="s1.t9"></li></ul>
             <a class="sc-link" href="contacto.html?s=software" data-contact="s1.title"><span data-i18n="services.quote">Cotizar este servicio</span> <span aria-hidden="true">→</span></a>
           </article>
           <article class="sc">
@@ -465,6 +477,73 @@
     </div>
 
     <!-- =====================================================================
+         PORTAFOLIO — seis piezas, una a la vez: la línea del video se abre como pantalla de cine y la cinta pasa con el scroll.
+         Al final todo vuelve a la línea, que abre Historia.
+         ===================================================================== -->
+    <div class="chain">
+      <section class="pf" id="portafolio" data-nav="light" aria-labelledby="pf-title">
+        <div class="pf-stage">
+          <i class="pf-ln pf-ln-a" aria-hidden="true"></i><i class="pf-ln pf-ln-b" aria-hidden="true"></i>
+          <header class="pf-head">
+            <p class="eyebrow eyebrow-lime pf-eye"><span data-i18n="pf.eyebrow">Nuestro trabajo</span></p>
+            <h2 class="pf-title" id="pf-title"><span class="pf-tw"><span data-i18n="pf.title">Portafolio</span></span></h2>
+            <p class="pf-sub" data-i18n="pf.sub">Seis piezas que movieron marcas.</p>
+          </header>
+          <div class="pf-track">
+          <div class="pf-group" data-cat="0">
+            <p class="pf-big" aria-hidden="true"><span>Mercedes-AMG</span></p>
+            <article class="pf-card pf-stack" style="--n:3">
+              <div class="pf-media"><span class="pf-l" style="--j:0"><img src="assets/portfolio/amg-1-s.webp" srcset="assets/portfolio/amg-1-s.webp 720w, assets/portfolio/amg-1.webp 1280w" sizes="(max-width: 767px) 86vw, 46vw" alt="Mercedes-AMG — The star everyone wants to catch" loading="lazy" decoding="async"></span><span class="pf-l" style="--j:1"><img src="assets/portfolio/amg-2-s.webp" srcset="assets/portfolio/amg-2-s.webp 720w, assets/portfolio/amg-2.webp 1280w" sizes="(max-width: 767px) 86vw, 46vw" alt="" loading="lazy" decoding="async"></span><span class="pf-l" style="--j:2"><img src="assets/portfolio/amg-3-s.webp" srcset="assets/portfolio/amg-3-s.webp 720w, assets/portfolio/amg-3.webp 1280w" sizes="(max-width: 767px) 86vw, 46vw" alt="" loading="lazy" decoding="async"></span></div>
+              <div class="pf-cap"><div class="pf-who"><span class="pf-tag" data-i18n="pf.t.kv">Key visual</span><b>Mercedes-AMG</b><span class="pf-tt">The star everyone wants to catch</span></div></div>
+            </article>
+          </div>
+          <div class="pf-group" data-cat="1">
+            <p class="pf-big" aria-hidden="true"><span>Actros</span></p>
+            <article class="pf-card pf-video" data-yt="UJxYBLHUs4o" data-mp4="assets/portfolio/actros-spot.mp4">
+              <button class="pf-media" type="button" data-i18n-attr="aria-label:pf.play" aria-label="Ver video"><img class="pf-yt" src="assets/portfolio/actros-spot.webp" data-hd="https://i.ytimg.com/vi/UJxYBLHUs4o/maxresdefault.jpg" alt="Mercedes-Benz — New Actros ProCabin" loading="lazy" decoding="async"><span class="pf-play" aria-hidden="true"><i></i></span></button>
+              <div class="pf-cap"><div class="pf-who"><span class="pf-tag" data-i18n="pf.t.spot">Spot</span><b>Mercedes-Benz</b><span class="pf-tt">New Actros ProCabin</span></div><p class="pf-stat"><b class="pf-num" data-pre="+" data-val="35,1" data-suf="%">+35,1%</b><span data-i18n="pf.s.sales">crecimiento en ventas</span></p></div>
+            </article>
+          </div>
+          <div class="pf-group" data-cat="2">
+            <p class="pf-big" aria-hidden="true"><span>Fiat</span></p>
+            <article class="pf-card pf-img" style="--n:1">
+              <div class="pf-media"><span class="pf-l" style="--j:0"><img src="assets/portfolio/fiat-s.webp" srcset="assets/portfolio/fiat-s.webp 720w, assets/portfolio/fiat.webp 1280w" sizes="(max-width: 767px) 86vw, 46vw" alt="Fiat — ADAS · Asistente de carril activo" loading="lazy" decoding="async"></span></div>
+              <div class="pf-cap"><div class="pf-who"><span class="pf-tag" data-i18n="pf.t.ooh">Campaña OOH</span><b>Fiat</b><span class="pf-tt">ADAS · Asistente de carril activo</span></div><p class="pf-stat"><b class="pf-num" data-pre="+" data-val="22" data-suf="M">+22M</b><span data-i18n="pf.s.imp">impresiones</span></p></div>
+            </article>
+          </div>
+          <div class="pf-group" data-cat="3">
+            <p class="pf-big" aria-hidden="true"><span>Ziyaz</span></p>
+            <article class="pf-card pf-stack" style="--n:3">
+              <div class="pf-media"><span class="pf-l" style="--j:0"><img src="assets/portfolio/ziyaz-st-1-s.webp" srcset="assets/portfolio/ziyaz-st-1-s.webp 720w, assets/portfolio/ziyaz-st-1.webp 1280w" sizes="(max-width: 767px) 86vw, 46vw" alt="Ziyaz — The greatest stories were studied in comfort" loading="lazy" decoding="async"></span><span class="pf-l" style="--j:1"><img src="assets/portfolio/ziyaz-st-2-s.webp" srcset="assets/portfolio/ziyaz-st-2-s.webp 720w, assets/portfolio/ziyaz-st-2.webp 1280w" sizes="(max-width: 767px) 86vw, 46vw" alt="" loading="lazy" decoding="async"></span><span class="pf-l" style="--j:2"><img src="assets/portfolio/ziyaz-st-3-s.webp" srcset="assets/portfolio/ziyaz-st-3-s.webp 720w, assets/portfolio/ziyaz-st-3.webp 1280w" sizes="(max-width: 767px) 86vw, 46vw" alt="" loading="lazy" decoding="async"></span></div>
+              <div class="pf-cap"><div class="pf-who"><span class="pf-tag" data-i18n="pf.t.kv">Key visual</span><b>Ziyaz</b><span class="pf-tt">The greatest stories were studied in comfort</span></div><p class="pf-stat"><b class="pf-num" data-pre="+" data-val="100" data-suf="K">+100K</b><span data-i18n="pf.s.oct">en ventas en un mes</span></p></div>
+            </article>
+          </div>
+          <div class="pf-group" data-cat="4">
+            <p class="pf-big" aria-hidden="true"><span>Xiaomi</span></p>
+            <article class="pf-card pf-posters" style="--n:3">
+              <div class="pf-media"><span class="pf-l" style="--j:0"><img src="assets/portfolio/xiaomi-1-s.webp" srcset="assets/portfolio/xiaomi-1-s.webp 420w, assets/portfolio/xiaomi-1.webp 640w" sizes="(max-width: 767px) 86vw, 46vw" alt="Xiaomi — Poder Max" loading="lazy" decoding="async"></span><span class="pf-l" style="--j:1"><img src="assets/portfolio/xiaomi-2-s.webp" srcset="assets/portfolio/xiaomi-2-s.webp 420w, assets/portfolio/xiaomi-2.webp 640w" sizes="(max-width: 767px) 86vw, 46vw" alt="" loading="lazy" decoding="async"></span><span class="pf-l" style="--j:2"><img src="assets/portfolio/xiaomi-3-s.webp" srcset="assets/portfolio/xiaomi-3-s.webp 420w, assets/portfolio/xiaomi-3.webp 640w" sizes="(max-width: 767px) 86vw, 46vw" alt="" loading="lazy" decoding="async"></span></div>
+              <div class="pf-cap"><div class="pf-who"><span class="pf-tag" data-i18n="pf.t.social">Redes</span><b>Xiaomi</b><span class="pf-tt">Poder Max</span></div></div>
+            </article>
+          </div>
+          <div class="pf-group" data-cat="5">
+            <p class="pf-big" aria-hidden="true"><span>Arocs</span></p>
+            <article class="pf-card pf-video" data-yt="C4YYVhvb1io" data-mp4="assets/portfolio/arocs-spot.mp4">
+              <button class="pf-media" type="button" data-i18n-attr="aria-label:pf.play" aria-label="Ver video"><img class="pf-yt" src="assets/portfolio/arocs-spot.webp" data-hd="https://i.ytimg.com/vi/C4YYVhvb1io/maxresdefault.jpg" alt="Mercedes-Benz — Herederos del Sol" loading="lazy" decoding="async"><span class="pf-play" aria-hidden="true"><i></i></span></button>
+              <div class="pf-cap"><div class="pf-who"><span class="pf-tag" data-i18n="pf.t.spot">Spot</span><b>Mercedes-Benz</b><span class="pf-tt">Herederos del Sol</span></div><p class="pf-stat"><b class="pf-num" data-pre="+" data-val="44" data-suf="%">+44%</b><span data-i18n="pf.s.mining">ventas al sector minero</span></p></div>
+            </article>
+          </div>
+          </div>
+          <div class="pf-vf" aria-hidden="true">
+            <i class="pf-c pf-c1"></i><i class="pf-c pf-c2"></i><i class="pf-c pf-c3"></i><i class="pf-c pf-c4"></i>
+            <span class="pf-rec"><i></i>REC</span>
+            <p class="pf-count"><b>01</b><span>/ 06</span></p>
+          </div>
+          <ol class="pf-dots"><li><button type="button" aria-label="01"></button></li><li><button type="button" aria-label="02"></button></li><li><button type="button" aria-label="03"></button></li><li><button type="button" aria-label="04"></button></li><li><button type="button" aria-label="05"></button></li><li><button type="button" aria-label="06"></button></li></ol>
+        </div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
          HISTORIA — la línea del video se vuelve una línea de tiempo hecha de personas
          ===================================================================== -->
     <div class="chain">
@@ -491,13 +570,8 @@
 
             <!-- 2014 · Equipo: cultura real de Mood que se despliega desde el centro -->
             <div class="hx hx-team">
-              <span class="hx-tile"><img src="assets/culture/cultura01.webp" alt="" loading="lazy" decoding="async"></span>
-              <span class="hx-tile"><img src="assets/culture/cultura02.webp" alt="" loading="lazy" decoding="async"></span>
-              <span class="hx-tile"><img src="assets/culture/cultura03.webp" alt="" loading="lazy" decoding="async"></span>
-              <span class="hx-tile hx-a"><video class="hx-vid" muted loop playsinline preload="none" disablepictureinpicture><source src="assets/video.webm" type="video/webm"></video></span>
-              <span class="hx-tile"><img src="assets/culture/cultura06.webp" alt="" loading="lazy" decoding="async"></span>
-              <span class="hx-tile"><img src="assets/culture/cultura07.webp" alt="" loading="lazy" decoding="async"></span>
-              <span class="hx-tile"><img src="assets/culture/cultura08.webp" alt="" loading="lazy" decoding="async"></span>
+              <div class="hx-net" aria-hidden="true"><svg class="hx-net-l"></svg></div>
+              <span class="hx-tile hx-a"><video class="hx-vid" muted loop playsinline preload="none" disablepictureinpicture><source src="assets/reelmoodServicios-web.mp4" type="video/mp4"></video></span>
               <p class="hx-count"><b>6</b><span data-i18n="hx.people">personas</span></p>
             </div>
 
@@ -599,29 +673,23 @@
             <p class="team-row"><span>Live happy</span><i></i><span>Make more important</span><i></i><span>Stay hungry</span><i></i><span>Live happy</span><i></i><span>Make more important</span><i></i><span>Stay hungry</span><i></i></p>
             <p class="team-row team-row-2"><span>Stay hungry</span><i></i><span>Live happy</span><i></i><span>Make more important</span><i></i><span>Stay hungry</span><i></i><span>Live happy</span><i></i><span>Make more important</span><i></i></p>
           </div>
-          <figure class="team-pics" role="img" data-i18n-attr="aria-label:about.team" aria-label="Parte del equipo Mood">
-            <span class="tp"><img src="assets/culture/cultura01.webp" alt="" width="123" height="555" decoding="async"><i></i></span>
-            <span class="tp"><img src="assets/culture/cultura02.webp" alt="" width="131" height="555" decoding="async"><i></i></span>
-            <span class="tp"><img src="assets/culture/cultura05.webp" alt="" width="129" height="555" decoding="async"><i></i></span>
-            <span class="tp"><img src="assets/culture/cultura04.webp" alt="" width="129" height="555" decoding="async"><i></i></span>
-            <span class="tp"><img src="assets/culture/cultura07.webp" alt="" width="129" height="555" decoding="async"><i></i></span>
-          </figure>
           <i class="team-dot" aria-hidden="true"></i>
           <div class="team-copy">
             <p class="eyebrow" data-i18n="about.eyebrow">Nosotros</p>
-            <h2 class="team-title" id="team-title" data-i18n-html="about.title">Somos <em>Mooders</em>.</h2>
+            <h2 class="team-title" id="team-title" data-i18n-html="about.title">Somos <em>Mooders</em><span class="team-pt">.</span></h2>
             <p class="team-text" data-i18n="about.text"></p>
-            <div class="mv">
-              <div class="mv-tabs" role="tablist" data-i18n-attr="aria-label:about.eyebrow" aria-label="Nosotros">
-                <button class="mv-tab" type="button" role="tab" id="mv-t1" aria-selected="true" aria-controls="mv-p1"><span data-i18n="acc.mission">Misión</span></button>
-                <button class="mv-tab" type="button" role="tab" id="mv-t2" aria-selected="false" aria-controls="mv-p2" tabindex="-1"><span data-i18n="acc.vision">Visión</span></button>
-                <i class="mv-pill" aria-hidden="true"></i>
-              </div>
-              <div class="mv-panels">
-                <p class="mv-p" id="mv-p1" role="tabpanel" aria-labelledby="mv-t1" data-i18n="acc.mission.text"></p>
-                <p class="mv-p" id="mv-p2" role="tabpanel" aria-labelledby="mv-t2" data-i18n="acc.vision.text" hidden></p>
-              </div>
-            </div>
+          </div>
+          <!-- Misión y Visión: el punto recorre una línea y cada palabra se enciende con el scroll -->
+          <div class="mvx">
+            <div class="mvx-rail" aria-hidden="true"><i class="mvx-fill"></i><b class="mvx-dot"></b></div>
+            <article class="mvx-item">
+              <h3 class="mvx-k"><span class="mvx-n">01</span><span data-i18n="acc.mission">Misión</span></h3>
+              <p class="mvx-t" data-i18n="acc.mission.text"></p>
+            </article>
+            <article class="mvx-item">
+              <h3 class="mvx-k"><span class="mvx-n">02</span><span data-i18n="acc.vision">Visión</span></h3>
+              <p class="mvx-t" data-i18n="acc.vision.text"></p>
+            </article>
           </div>
           <div class="team-disc" aria-hidden="true"></div>
         </div>
@@ -636,37 +704,32 @@
         <div class="brands-stage">
           <header class="brands-head">
             <p class="eyebrow eyebrow-lime" id="brands-title" data-i18n="clients.eyebrow">Marcas que confían en nosotros</p>
-            <p class="brands-count" aria-hidden="true"><b class="bc-plus">+</b><b class="bc-n">28</b><span data-i18n="clients.count">marcas</span></p>
+            <p class="brands-count" aria-hidden="true"><b class="bc-plus">+</b><b class="bc-n">23</b><span data-i18n="clients.count">marcas</span></p>
           </header>
           <ul class="brands-grid">
-            <li class="bd"><i></i><img src="assets/clients/Jeep.webp" alt="Jeep" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/Mercedez_benz.webp" alt="Mercedes-Benz" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/Burger_king.webp" alt="Burger King" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/Crocs.webp" alt="Crocs" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/Chevron.webp" alt="Chevron" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/jose_cuervo.webp" alt="José Cuervo" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/Ram.webp" alt="RAM" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/Fiat.webp" alt="Fiat" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/Chilis.webp" alt="Chili's" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/Ferreyros.webp" alt="Ferreyros" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/Havoline.webp" alt="Havoline" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/pinkberry.webp" alt="Pinkberry" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/ron_cartarvio.webp" alt="Ron Cartavio" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/Maxus.webp" alt="Maxus" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/comapan.webp" alt="Comapan" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/Corporacion_grupo_romero.webp" alt="Corporación Grupo Romero" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/ishop.webp" alt="iShop" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/Madam_tusan.webp" alt="Madam Tusan" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/Ron_viejo_de_Caldas.webp" alt="Ron Viejo de Caldas" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/autostar.webp" alt="Autostar" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/Santa_Ana.webp" alt="Santa Ana" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/sabor_de_oro.webp" alt="Sabor de Oro" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/virutex.webp" alt="Virutex" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/bahia.webp" alt="Bahía" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/Amarillo.webp" alt="Amarillo" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/Marcan.webp" alt="Marcan" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/generate.webp" alt="Generate" width="138" height="104" decoding="async"></li>
-            <li class="bd"><i></i><img src="assets/clients/KR.webp" alt="KR" width="138" height="104" decoding="async"></li>
+            <li class="bd"><i></i><img src="assets/clients/Divemotor.svg" alt="Divemotor" width="138" height="104" decoding="async"></li>
+            <li class="bd"><i></i><img src="assets/clients/Eternit.svg" alt="Eternit" width="138" height="104" decoding="async"></li>
+            <li class="bd"><i></i><img src="assets/clients/Fiat.svg" alt="Fiat" width="138" height="104" decoding="async"></li>
+            <li class="bd"><i></i><img src="assets/clients/Casa_Banchero.svg" alt="Casa Banchero" width="138" height="104" decoding="async"></li>
+            <li class="bd"><i></i><img src="assets/clients/Nicoll.svg" alt="Nicoll" width="138" height="104" decoding="async"></li>
+            <li class="bd"><i></i><img src="assets/clients/Gyplac.svg" alt="Gyplac" width="138" height="104" decoding="async"></li>
+            <li class="bd"><i></i><img src="assets/clients/Caja_Ica.svg" alt="Caja Ica" width="138" height="104" decoding="async"></li>
+            <li class="bd"><i></i><img src="assets/clients/Etex.svg" alt="Etex" width="138" height="104" decoding="async"></li>
+            <li class="bd"><i></i><img src="assets/clients/Iveco.svg" alt="Iveco" width="138" height="104" decoding="async"></li>
+            <li class="bd"><i></i><img src="assets/clients/Ziyaz.svg" alt="Ziyaz" width="138" height="104" decoding="async"></li>
+            <li class="bd"><i></i><img src="assets/clients/Ram.svg" alt="RAM" width="138" height="104" decoding="async"></li>
+            <li class="bd"><i></i><img src="assets/clients/Xiaomi.svg" alt="Xiaomi" width="138" height="104" decoding="async"></li>
+            <li class="bd"><i></i><img src="assets/clients/Mercedez_benz.svg" alt="Mercedes-Benz" width="138" height="104" decoding="async"></li>
+            <li class="bd"><i></i><img src="assets/clients/autostar.svg" alt="Autostar" width="138" height="104" decoding="async"></li>
+            <li class="bd"><i></i><img src="assets/clients/Cemento_Inka.svg" alt="Cemento Inka" width="138" height="104" decoding="async"></li>
+            <li class="bd"><i></i><img src="assets/clients/Maxus.svg" alt="Maxus" width="138" height="104" decoding="async"></li>
+            <li class="bd"><i></i><img src="assets/clients/Adecco.svg" alt="Adecco" width="138" height="104" decoding="async"></li>
+            <li class="bd"><i></i><img src="assets/clients/Chevron.svg" alt="Chevron" width="138" height="104" decoding="async"></li>
+            <li class="bd"><i></i><img src="assets/clients/Jeep.svg" alt="Jeep" width="138" height="104" decoding="async"></li>
+            <li class="bd"><i></i><img src="assets/clients/Makita.svg" alt="Makita" width="138" height="104" decoding="async"></li>
+            <li class="bd"><i></i><img src="assets/clients/Grupo_Coril.svg" alt="Grupo Coril" width="138" height="104" decoding="async"></li>
+            <li class="bd"><i></i><img src="assets/clients/Plaza_del_Sol.svg" alt="Plaza del Sol" width="138" height="104" decoding="async"></li>
+            <li class="bd"><i></i><img src="assets/clients/Edenred.svg" alt="Edenred" width="138" height="104" decoding="async"></li>
           </ul>
           <div class="brands-orb" aria-hidden="true"><i class="orb-ring"></i><i class="orb-l"></i><i class="orb-r"></i></div>
         </div>
@@ -787,6 +850,12 @@
   </div>
 
   <!-- Panel de pruebas: solo con ?qa en la URL (js/qa.js). No se descarga en visitas normales. -->
+  <!-- Visor de videos del portafolio: crece desde la tarjeta que se tocó -->
+  <div class="pf-lb" role="dialog" aria-modal="true" aria-label="Video" hidden data-lenis-prevent>
+    <div class="pf-lb-bg"></div>
+    <div class="pf-lb-box"><div class="pf-lb-frame"></div><p class="pf-lb-cap"></p></div>
+    <button class="pf-lb-x" type="button" data-i18n-attr="aria-label:pf.close" aria-label="Cerrar"><i></i><i></i></button>
+  </div>
   <script>if (/[?&]qa(=|&|$)/.test(location.search)) { const q = document.createElement('script'); q.src = 'js/qa.js'; document.body.appendChild(q); }</script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" defer></script>
@@ -795,6 +864,7 @@
   <script src="js/shared.js" defer></script>
   <script src="js/intro.js" defer></script>
   <script src="assets/history/photos.js" defer></script>
+  <script src="js/portfolio.js" defer></script>
   <script src="js/story.js" defer></script>
   <script src="js/journey.js" defer></script>
   <script src="js/main.js" defer></script>

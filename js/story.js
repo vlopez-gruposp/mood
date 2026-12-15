@@ -95,7 +95,40 @@
       img.src = 'assets/history/' + file;
       el.prepend(img);
     });
-    const tiles = $$('.hx-tile', sTeam), count = $('.hx-count', sTeam), countN = $('b', count), tvid = $('.hx-vid', sTeam);
+    const tile = $('.hx-a', sTeam), count = $('.hx-count', sTeam), countN = $('b', count), tvid = $('.hx-vid', sTeam);
+    // Red del equipo: 30 nodos. Las posiciones se calculan en measure() (dependen del tamaño);
+    // aquí solo se crean los elementos. Semilla fija: la red es siempre la misma.
+    const net = $('.hx-net', sTeam), netL = $('.hx-net-l', sTeam), NN = 30;
+    const nodes = Array.from({ length: NN }, (_, k) => {
+      const el = document.createElement('b'); el.className = 'hx-p' + (k < 6 ? ' is-big' : '');
+      el.appendChild(document.createElement('i')); net.appendChild(el);
+      const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line'); netL.appendChild(ln);
+      return { el, ring: el.firstChild, ln };
+    });
+    function layoutNet() {
+      const W = net.offsetWidth, H = net.offsetHeight, tw = tile.offsetWidth, th = tile.offsetHeight;
+      const cx = tile.offsetLeft + tw / 2, cy = tile.offsetTop + th / 2;
+      const half = Math.min(W / 2 - 14, tw / 2 + th * 0.74), inner = tw / 2 + 22, top = tile.offsetTop + 10, bot = tile.offsetTop + th - 10;
+      let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const pts = [], minD = Math.max(26, Math.sqrt(((half - inner) * 2 * (bot - top)) / NN) * 0.62);
+      for (let tries = 0; pts.length < NN && tries < 6000; tries++) {
+        const side = pts.length % 2 ? 1 : -1, x = cx + side * (inner + rnd() * (half - inner)), y = top + rnd() * (bot - top);
+        if (pts.every((q) => Math.hypot(q.x - x, q.y - y) > minD)) pts.push({ x, y });
+      }
+      // orden de llegada: del reel hacia afuera
+      pts.sort((p1, p2) => Math.hypot((p1.x - cx) * 1, (p1.y - cy) * 0.55) - Math.hypot((p2.x - cx) * 1, (p2.y - cy) * 0.55));
+      pts.forEach((q, k) => {
+        const n = nodes[k]; n.x = q.x; n.y = q.y;
+        if (k < 6) { n.px = cx + Math.sign(q.x - cx) * tw / 2; n.py = Math.min(Math.max(q.y, top), bot); }
+        else {
+          let best = 0, bd = 1e9;
+          for (let j = 0; j < k; j++) { const d = Math.hypot(pts[j].x - q.x, pts[j].y - q.y); if (d < bd) { bd = d; best = j; } }
+          n.px = pts[best].x; n.py = pts[best].y;
+        }
+        n.ln.setAttribute('x1', n.px.toFixed(1)); n.ln.setAttribute('y1', n.py.toFixed(1));
+        n.lx = n.ly = null;
+      });
+    }
     const xs = $$('.hx-x', sSvc), demos = $$('.hx-d', sSvc);
     const ui = $$('.d-ui > *', sSvc), mkBars = $$('.d-mk i', sSvc), mkLine = $('.d-mk polyline', sSvc);
     const bShape = $('.b-shape', sSvc), bAa = $('.b-aa', sSvc), bSw = $$('.b-sw i', sSvc);
@@ -180,7 +213,7 @@
       const phoneR = off(phone);
       G.F = [
         r($('.hx-lb', sFound), 4),
-        r(tiles[3], 6),
+        r(tile, 6),
         r($('.hx-grid', sSvc), 10),
         { ...phoneR, r: Math.min(phoneR.w * 0.16, 40), f: 0 },
         { x: lima.x - b.x - 8, y: lima.y - b.y - 8, w: 16, h: 16, r: 8, f: 1 },
@@ -189,7 +222,8 @@
       ];
       G.F0 = { x: -b.x, y: G.H / 2 - b.y - 1, w: G.W, h: 2, r: 0, f: 1 }; // = la línea del video
       G.FE = { x: b.w / 2 - 5, y: b.h / 2 - 5, w: 10, h: 10, r: 5, f: 1 };
-      G.tileW = tiles[3].offsetWidth + parseFloat(getComputedStyle(sTeam).getPropertyValue('--gap') || 10);
+      layoutNet();
+      G.tileW = tile.offsetWidth + parseFloat(getComputedStyle(sTeam).getPropertyValue('--gap') || 10);
       G.ready = true;
     }
 
@@ -229,10 +263,9 @@
       const fOp = T > END + 0.14 ? 0 : 1;
       // en 2017 y 2020 el objeto real (teléfono, placa) toma el relevo del marco en cuanto se inclina
       const handoff = Math.max(pres(3, T) * seg(local(3, T), 0, 0.06), pres(5, T) * seg(local(5, T), 0, 0.06));
-      // 2013 y 2015 se ven limpios: el marco se desvanece mientras esas escenas están en pantalla
-      const clean = Math.max(
-        seg(T, 0.22, 0.4) * (1 - seg(T, TS[1] - 0.3, TS[1] - 0.06)),
-        seg(T, TS[2] - 0.16, TS[2] + 0.02) * (1 - seg(T, TS[3] - 0.3, TS[3] - 0.08)));
+      // 2013, 2014 y 2015 se ven limpios (el usuario no quiere borde verde en el video del 2014):
+      // el marco se desvanece al llegar a 2013 y no vuelve hasta el teléfono de 2017
+      const clean = seg(T, 0.22, 0.4) * (1 - seg(T, TS[3] - 0.3, TS[3] - 0.08));
       st(frame, `transform:translate(${F.x.toFixed(1)}px,${F.y.toFixed(1)}px);width:${F.w.toFixed(1)}px;height:${F.h.toFixed(1)}px;border-radius:${F.r.toFixed(1)}px;background-color:rgba(${LIME},${F.f.toFixed(3)});opacity:${(fOp * (1 - handoff) * (1 - clean)).toFixed(3)}`);
 
       const disk = eio(seg(T, END + 0.06, TOTAL - 0.02));
@@ -274,13 +307,19 @@
       // 2014 — el equipo se despliega desde la pieza central
       if (P[1] > 0) {
         const p = L[1];
-        tiles.forEach((el, i) => {
-          if (i === 3) { st(el, ''); return; }
-          const d = i - 3, e = eio(seg(p, 0.02 + Math.abs(d) * 0.07, 0.36 + Math.abs(d) * 0.07));
-          const wave = Math.sin(i * 1.7 + p * 4) * 4;
-          st(el, `transform:translate(${(-d * G.tileW * (1 - e)).toFixed(1)}px, ${wave.toFixed(2)}%) scale(${lerp(0.9, 1, e).toFixed(3)});opacity:${e.toFixed(3)}`);
+        // la red crece al ritmo del contador: cada nodo nuevo sale de un compañero, viaja por su línea y deja una onda al llegar
+        const nf = lerp(6, 30, eio(seg(p, 0.25, 0.9)));
+        nodes.forEach((n, k) => {
+          const a = k < 6 ? seg(p, 0.06 + k * 0.025, 0.2 + k * 0.025) : Math.min(1, Math.max(0, (nf - k + 0.6) * 1.1));
+          const lineA = eout(seg(a, 0, 0.55)), travel = eio(seg(a, 0.1, 0.75)), land = seg(a, 0.7, 1);
+          const x = lerp(n.px, n.x, travel), y = lerp(n.py, n.y, travel);
+          st(n.el, `transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${lerp(0.6, 1, eout(seg(a, 0, 0.4))).toFixed(3)});opacity:${seg(a, 0, 0.15).toFixed(3)}`);
+          st(n.ring, `opacity:${(land > 0 && land < 1 ? (1 - land) * 0.9 : 0).toFixed(3)};transform:scale(${lerp(0.5, 2.2, eout(land)).toFixed(3)})`);
+          const lx = lerp(n.px, n.x, lineA), ly = lerp(n.py, n.y, lineA);
+          if (n.lx !== lx || n.ly !== ly) { n.lx = lx; n.ly = ly; n.ln.setAttribute('x2', lx.toFixed(1)); n.ln.setAttribute('y2', ly.toFixed(1)); }
+          st(n.ln, `opacity:${seg(a, 0, 0.1).toFixed(3)}`);
         });
-        const n = Math.round(lerp(6, 30, eio(seg(p, 0.25, 0.9))));
+        const n = Math.round(nf);
         if (n !== lastCount) { countN.textContent = n; lastCount = n; }
         st(count, `opacity:${seg(p, 0.15, 0.3).toFixed(3)};transform:translateY(${((1 - eout(seg(p, 0.15, 0.35))) * 16).toFixed(1)}px)`);
       }

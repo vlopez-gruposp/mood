@@ -21,12 +21,45 @@
   /* ---------- Scroll suave (Lenis) ---------- */
   let lenis = null;
   if (!reduce && window.Lenis) {
-    lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4), smoothWheel: true });
+    // En pantallas táctiles Lenis también conduce el dedo (syncTouch) para poder frenar la inercia
+    const touch = matchMedia('(pointer: coarse)').matches;
+    lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4), smoothWheel: true, syncTouch: touch, syncTouchLerp: 0.085, touchInertiaExponent: 1.6, virtualScroll: (d) => (d.event.type === 'touchend' && queueMicrotask(capFlick), true) });
     window.moodLenis = lenis;
+    if (touch) ScrollTrigger.addEventListener('refresh', () => { stops = null; });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
     lenis.stop();
+  }
+
+  /* ---------- Móvil: un gesto fuerte termina, como mucho, al final de la sección actual ----------
+     Los bordes son el inicio y el fin de cada escena fijada y de cada sección en flujo normal.
+     Al soltar el dedo, si la inercia apunta más allá del siguiente borde, se reorienta a ese borde
+     con la misma suavidad de la inercia: se siente como frenar, no como chocar. */
+  let stops = null;
+  function getStops() {
+    if (stops) return stops;
+    const ys = [0, lenis.limit];
+    ScrollTrigger.getAll().forEach((st) => { if (st.pin) ys.push(st.start, st.end); });
+    $$('main section[id], footer').forEach((el) => {
+      if (el.closest('.pin-spacer')) return;
+      const r = el.getBoundingClientRect(), top = r.top + scrollY;
+      ys.push(top, top + r.height - innerHeight);
+    });
+    stops = [...new Set(ys.map((y) => Math.round(Math.min(Math.max(y, 0), lenis.limit))))].sort((a, b) => a - b);
+    return stops;
+  }
+  function capFlick() {
+    if (!lenis || lenis.isStopped) return;
+    const from = lenis.animatedScroll, to = lenis.targetScroll, dir = Math.sign(to - from);
+    if (!dir) return;
+    // tampoco corre más de ~1,6 pantallas de un solo gesto
+    const far = from + dir * Math.min(Math.abs(to - from), innerHeight * 1.6);
+    const s = getStops();
+    // el siguiente borde en esa dirección (con 2 px de margen para no quedarse en el mismo)
+    const edge = dir > 0 ? s.find((y) => y > from + 2) : [...s].reverse().find((y) => y < from - 2);
+    const stop = edge != null && (far - edge) * dir > 0 ? edge : far;
+    if (stop !== to) lenis.scrollTo(stop, { lerp: lenis.options.syncTouchLerp, programmatic: false });
   }
 
   // Enlaces ancla: cada sección aterriza donde su contenido ya está a la vista (nunca en un vacío

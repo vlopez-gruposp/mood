@@ -489,6 +489,7 @@
     const stage = $('.svc-stage', sec), va = $('.svc-va', stage);
     const soft = $('.sv-soft', va), ai = $('.sv-ai', va), mkt = $('.sv-mkt', va), brand = $('.sv-brand', va);
     const video = $('.sv-video', stage), vclip = $('.vd-clip', video), vid = $('.vd', video);
+    const softVids = $$('.ui-vid', stage); // recorridos web de Software
     const N = isMobile() ? 240 : 460;
     const brain = brainModel(N);
 
@@ -533,6 +534,7 @@
     const media = $('.ui-media', soft), feats = $$('.ui-feats span', soft), tagWeb = $('.ui-tag-web', soft), tagApp = $('.ui-tag-app', soft);
     const phone = $('.ui-phone', soft), phoneParts = $$('.ui-ph-img, .ui-ph-l, .ui-ph-buy, .ui-ph-tabs', soft);
     const chipDs = $('.ui-ds', soft), chipCode = $('.ui-code', soft), chipApi = $('.ui-api', soft), wires = $$('.ui-wires path', soft);
+    const chipsBiz = $$('.ui-crm, .ui-erp, .ui-auto', soft);
     const cursor = $('.ui-cursor', soft), ripple = $('.ui-ripple', soft), stat = $('.sv-stat', soft), statN = $('.sv-stat-n', soft);
     // AI
     const aiL = $$('.ai-l', ai);
@@ -572,7 +574,7 @@
     gsap.set([...feats, ...phoneParts], { autoAlpha: 0, y: 12 });
     gsap.set([tagWeb, tagApp], { autoAlpha: 0, y: 6 });
     gsap.set(phone, { autoAlpha: 0, xPercent: 34, rotationY: -30 });
-    gsap.set([chipDs, chipCode, chipApi], { autoAlpha: 0, scale: 0.86, y: 10 });
+    gsap.set([chipDs, chipCode, chipApi, ...chipsBiz], { autoAlpha: 0, scale: 0.86, y: 10 });
     gsap.set(wires, { strokeDashoffset: 1 });
     gsap.set(cursor, { autoAlpha: 0, xPercent: 1300, yPercent: 520 });
     gsap.set(ripple, { autoAlpha: 0, scale: 0.4 });
@@ -597,9 +599,12 @@
        Se escribe en tiempo "lógico" (L) y se deforma a tiempo real (R): el arranque vacío se
        recorta (la apertura ya ocurrió) y AI Driving se estira para que el cerebro y sus 8
        capacidades tengan su propio recorrido. */
-    const LT = 12, WS = 0.28, WA = 2.62, WB = 4.14, WK = 3.1;
-    const warp = (L) => (L <= WS ? 0 : L <= WA ? L - WS : L <= WB ? (WA - WS) + (L - WA) * WK : (WA - WS) + (WB - WA) * WK + (L - WB));
-    const unwarp = (R) => { const a = WA - WS, b = a + (WB - WA) * WK; return R <= a ? R + WS : R <= b ? WA + (R - a) / WK : WB + (R - b); };
+    // Tramos [desde, hasta, factor]: AI Driving se estira mientras aparecen sus capacidades (hasta ~3.4)
+    // y, una vez todas en pantalla, la pausa es corta para no demorar el paso a Marketing.
+    const LT = 12, WS = 0.28;
+    const WARP = [[WS, 2.62, 1], [2.62, 3.34, 3.1], [3.34, 4.06, 0.45], [4.06, LT, 1]];
+    const warp = (L) => { let r = 0; for (const [a, b, k] of WARP) { if (L <= a) break; r += (Math.min(L, b) - a) * k; } return r; };
+    const unwarp = (R) => { let r = R; for (const [a, b, k] of WARP) { const span = (b - a) * k; if (r <= span) return a + r / k; r -= span; } return LT; };
     const TOTAL = warp(LT);
     const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
     const at = (t, d, targets, vars) => { const r0 = warp(t); tl.to(targets, { duration: Math.max(0.001, warp(t + d) - r0), ...vars }, r0); };
@@ -632,6 +637,8 @@
     at(1.45, 0.15, chipCode, { autoAlpha: 1, scale: 1, y: 0, ease: 'back.out(1.6)' });
     at(1.5, 0.35, wires, { strokeDashoffset: 0, stagger: 0.08, ease: 'power1.inOut' });
     at(1.55, 0.15, chipApi, { autoAlpha: 1, scale: 1, y: 0, ease: 'back.out(1.6)' });
+    // CRM · ERP · Automatizaciones: el sistema detrás de la interfaz
+    at(1.6, 0.3, chipsBiz, { autoAlpha: 1, scale: 1, y: 0, stagger: 0.07, ease: 'back.out(1.6)' });
     at(1.55, 0.05, cursor, { autoAlpha: 1 });
     at(1.55, 0.2, cursor, { xPercent: 0, yPercent: 0, ease: 'power2.inOut' });
     at(1.76, 0.04, cta, { scale: 0.92 });
@@ -790,7 +797,7 @@
     }
 
     /* --- Render (DOM dependiente de la geometría + canvas) --- */
-    let lastTheme = '', lastStat = -1, lastCut = -1, lastTc = '', wantPlay = false, loaded = false;
+    let lastTheme = '', lastStat = -1, lastCut = -1, lastTc = '', wantPlay = false, loaded = false, softOn = false, softLoaded = false;
     const vcLast = ['', '', ''];
     function render(now, dt) {
       if (!G.ready) return;
@@ -852,6 +859,10 @@
         if (v !== lastTc) { tc.textContent = v; lastTc = v; }
         scrub.style.transform = `scaleX(${seg(T, 9.95, 11.3)})`;
       }
+      // Software: los recorridos corren solo mientras la escena 01 está en pantalla
+      if (!softLoaded && ch.active) { softLoaded = true; softVids.forEach((v) => { v.preload = 'auto'; v.load(); }); }
+      const sOn = ch.active && T > 0.3 && T < 2.3;
+      if (sOn !== softOn) { softOn = sOn; softVids.forEach((v) => { if (sOn) v.play().catch(() => {}); else v.pause(); }); }
       if (!loaded && T > 6.2) { loaded = true; vid.preload = 'auto'; vid.load(); }
       const play = ch.active && T > 9.35 && T < 11.8;
       if (play !== wantPlay) { wantPlay = play; if (play) vid.play().catch(() => {}); else vid.pause(); }
@@ -1010,103 +1021,112 @@
      ========================================================= */
   function buildTeam(motion) {
     const sec = $('.team');
-    if (!sec || !motion) return;
+    if (!sec) return;
+    const stage = $('.team-stage', sec), mvx = $('.mvx', stage);
+    const items = $$('.mvx-item', mvx), texts = $$('.mvx-t', mvx), keys = $$('.mvx-k', mvx);
+    // Cada palabra de Misión/Visión en su propio span (se rehace al cambiar de idioma)
+    const W = [[], []];
+    let ch = null;
+    const split = () => {
+      texts.forEach((p, k) => {
+        const words = (p.textContent || '').trim().split(/\s+/);
+        p.innerHTML = words.map((w) => `<span class="mvx-w">${w.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`).join(' ');
+        W[k] = $$('.mvx-w', p);
+        W[k].lit = -1;
+      });
+    };
+    split();
+    document.addEventListener('mood:lang', () => { split(); if (ch) { ch.measure(); ch.dirty = true; } });
+    if (!motion) return;
     const { gsap } = window;
-    const stage = $('.team-stage', sec), rows = $$('.team-row', stage), rowsWrap = $('.team-rows', stage);
-    const picsWrap = $('.team-pics', stage), pics = $$('.tp', stage), covers = $$('.tp i', stage);
-    const dot = $('.team-dot', stage), disc = $('.team-disc', stage);
+    const rows = $$('.team-row', stage), rowsWrap = $('.team-rows', stage);
+    const dot = $('.team-dot', stage), disc = $('.team-disc', stage), pt = $('.team-pt', stage);
     const copy = [...$('.team-copy', stage).children];
+    const rail = $('.mvx-rail', mvx), fill = $('.mvx-fill', mvx), rdot = $('.mvx-dot', mvx);
 
     gsap.set(rowsWrap, { autoAlpha: 0 });
     gsap.set(rows[0], { xPercent: 0 });
     gsap.set(rows[1], { xPercent: -30 });
-    gsap.set(pics, { autoAlpha: 0, yPercent: 14 });
-    gsap.set(covers, { opacity: 1, scaleY: 1 });
     gsap.set(copy, { autoAlpha: 0, y: 30, filter: 'blur(6px)' });
+    gsap.set(items, { autoAlpha: 0, y: 24, filter: 'blur(6px)' });
+    gsap.set(rail, { autoAlpha: 0 });
 
-    // Misión → Visión: también la conduce el scroll (sin clic obligatorio)
-    const mvPill = MV.mv && $('.mv-pill', MV.mv), [mP1, mP2] = MV.panels || [];
-    const MV_A = 1.25, MV_B = 1.6, MV_MID = (MV_A + MV_B) / 2;
-    if (mP1 && mP2) {
-      MV.panels.forEach((p) => { p.hidden = false; });
-      gsap.set(mvPill, { xPercent: 0 });
-      gsap.set(mP2, { autoAlpha: 0, y: 10, filter: 'blur(4px)' });
-    }
-
-    // tras abrirse las fotos: Misión → Visión y salida corta hacia Marcas (antes: salida en 2.02, TOTAL 2.75)
-    const EXIT = 1.86, TOTAL = EXIT + 0.44;
+    // Tiempos (unidades de scroll): entrada → Misión se lee → Visión se lee → salida hacia Marcas
+    const LAND = 0.5, MA = 0.78, MB = 1.32, VA = 1.38, VB = 1.92, EXIT = 2.1, TOTAL = EXIT + 0.44;
     const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
     const at = (t, d, targets, vars) => tl.to(targets, { duration: d, ...vars }, t);
     tl.to({}, { duration: TOTAL }, 0);
     at(0, 0.3, rowsWrap, { autoAlpha: 1 });
     at(0, TOTAL, rows[0], { xPercent: -30, ease: 'none' });
     at(0, TOTAL, rows[1], { xPercent: 0, ease: 'none' });
-    pics.forEach((p, k) => {
-      at(0.42 + k * 0.12, 0.25, p, { autoAlpha: 1, yPercent: 0, ease: 'power3.out' });
-      at(0.46 + k * 0.12, 0.28, covers[k], { scaleY: 0, ease: 'power3.inOut' });
-    });
-    copy.forEach((el, k) => at(0.36 + k * 0.1, 0.25, el, { autoAlpha: 1, y: 0, filter: 'blur(0px)' }));
-    at(1.0, 1.1, pics.filter((_, k) => k % 2 === 0), { yPercent: -5, ease: 'none' });
-    at(1.0, 1.1, pics.filter((_, k) => k % 2 === 1), { yPercent: 5, ease: 'none' });
-    if (mP1 && mP2) {
-      at(MV_A, MV_B - MV_A, mvPill, { xPercent: 100, ease: 'power2.inOut' });
-      at(MV_A, 0.22, mP1, { autoAlpha: 0, y: -10, filter: 'blur(4px)', ease: 'power2.in' });
-      at(MV_MID - 0.02, 0.22, mP2, { autoAlpha: 1, y: 0, filter: 'blur(0px)' });
-    }
-    at(EXIT, 0.16, copy, { autoAlpha: 0, y: -20, filter: 'blur(6px)', ease: 'power2.in' });
-    at(EXIT + 0.03, 0.16, pics, { autoAlpha: 0, scale: 0.96, ease: 'power2.in' });
+    copy.forEach((el, k) => at(0.26 + k * 0.08, 0.25, el, { autoAlpha: 1, y: 0, filter: 'blur(0px)' }));
+    at(0.52, 0.12, rail, { autoAlpha: 1, ease: 'none' });
+    items.forEach((el, k) => at(0.56 + k * 0.07, 0.26, el, { autoAlpha: 1, y: 0, filter: 'blur(0px)' }));
+    at(EXIT, 0.16, [...copy, ...items, rail], { autoAlpha: 0, y: -20, filter: 'blur(6px)', ease: 'power2.in' });
     at(EXIT + 0.05, 0.16, rowsWrap, { autoAlpha: 0 });
 
     const G = { ready: false };
     function measure() {
-      const sr = stage.getBoundingClientRect(), pr = picsWrap.getBoundingClientRect();
+      const sr = stage.getBoundingClientRect(), r = pt.getBoundingClientRect(), rr = rail.getBoundingClientRect();
       G.W = sr.width; G.H = sr.height;
-      G.pics = pics.map((p) => ({ x: pr.left - sr.left + p.offsetLeft + p.offsetWidth / 2, y: pr.top - sr.top + p.offsetTop - 24 }));
+      G.pt = { x: r.left - sr.left + r.width * 0.5, y: r.top - sr.top + r.height * 0.78 };
+      G.ptS = Math.max(0.22, Math.min(1, (r.height * 0.2) / 28));
+      G.horiz = rr.width > rr.height; // móvil: la línea es horizontal y Misión/Visión comparten lugar
+      G.len = G.horiz ? rr.width : rr.height;
+      // en escritorio el punto pasa por la etiqueta de cada bloque
+      const k0 = keys[0].getBoundingClientRect(), k1 = keys[1].getBoundingClientRect();
+      G.stops = G.horiz ? [0, 0.5 * G.len, G.len] : [k0.top + k0.height / 2 - rr.top, k1.top + k1.height / 2 - rr.top, G.len];
       G.discS = coverScale(G.W / 2, G.H / 2, G.W, G.H, 10);
       G.ready = true;
     }
-    let lastTheme = '';
+    const DIM = 0.16;
+    const light = (k, u) => {
+      const ws = W[k], n = ws.length, lit = Math.round(u * n * 4) / 4; // en cuartos de palabra
+      if (ws.lit === lit) return;
+      ws.lit = lit;
+      for (let i = 0; i < n; i++) ws[i].style.opacity = DIM + (1 - DIM) * clamp(lit - i);
+    };
+    let lastTheme = '', lastMode = -1, lastFill = '', lastDot = '';
     function render() {
       if (!G.ready) return;
       const T = tl.time();
       if (ch.active) { const th = T > TOTAL - 0.13 ? 'light' : 'dark'; if (th !== lastTheme) { setTheme(th); lastTheme = th; } } else lastTheme = '';
       const C = { x: G.W / 2, y: G.H / 2 };
-      let x = C.x, y = C.y, s = lerp(0.4, 1, eout(seg(T, 0, 0.2)));
-      const o = seg(T, 0, 0.12);
-      if (MV.mark) { const i = T >= MV_MID ? 1 : 0; if (i !== G.mv) { G.mv = i; MV.mark(i); MV.panels.forEach((p, k) => { p.setAttribute('aria-hidden', String(k !== i)); }); } }
-      if (T >= 0.2 && T < EXIT + 0.08) {
-        // salta de foto en foto y las va abriendo
-        const hop = 0.12, t = T - 0.42;
-        let from = C, to = G.pics[0], u = eio(seg(T, 0.2, 0.42)), arc = 0;
-        if (t >= 0) {
-          const k = Math.min(4, Math.floor(t / hop));
-          from = G.pics[Math.max(0, k - 1)]; to = G.pics[k]; u = k === 0 ? 1 : eio(clamp((t - k * hop) / hop));
-          arc = k === 0 ? 0 : Math.sin(u * Math.PI) * 34;
-        }
-        x = lerp(from.x, to.x, u); y = lerp(from.y, to.y, u) - arc;
-      } else if (T >= EXIT + 0.08) {
-        const u = eio(seg(T, EXIT + 0.08, EXIT + 0.22)), p = G.pics[4];
-        x = lerp(p.x, C.x, u); y = lerp(p.y, C.y, u);
+      // El punto verde nace en el centro y aterriza como el punto final de "Mooders."
+      let x = C.x, y = C.y, s = lerp(0.4, 1, eout(seg(T, 0, 0.2))), o = seg(T, 0, 0.12);
+      if (T >= 0.2 && T < EXIT) {
+        const u = eio(seg(T, 0.2, LAND));
+        x = lerp(C.x, G.pt.x, u); y = lerp(C.y, G.pt.y, u) - Math.sin(u * Math.PI) * 60;
+        s = lerp(1, G.ptS, u);
+        o = 1 - seg(T, LAND - 0.02, LAND + 0.04);
+      } else if (T >= EXIT) {
+        const u = eio(seg(T, EXIT + 0.04, EXIT + 0.22));
+        x = lerp(G.pt.x, C.x, u); y = lerp(G.pt.y, C.y, u); s = lerp(G.ptS, 1, u); o = 1;
       }
+      pt.style.opacity = T >= LAND - 0.02 && T < EXIT + 0.04 ? 1 : 0;
       dot.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
       dot.style.opacity = o;
+      // Misión y Visión: las palabras se encienden; el punto recorre la línea
+      const uM = seg(T, MA, MB), uV = seg(T, VA, VB);
+      light(0, uM); light(1, uV);
+      const [s0, s1, s2] = G.stops;
+      const pos = T < VA ? lerp(s0, s1, eio(uM)) : lerp(s1, s2, eio(uV));
+      const sc = (pos / (G.len || 1)).toFixed(4);
+      const fv = G.horiz ? `scaleX(${sc})` : `scaleY(${sc})`, dv = G.horiz ? `translateX(${pos.toFixed(1)}px)` : `translateY(${pos.toFixed(1)}px)`;
+      if (fv !== lastFill) { fill.style.transform = fv; lastFill = fv; }
+      if (dv !== lastDot) { rdot.style.transform = dv; lastDot = dv; }
+      const mode = T < (MB + VA) / 2 ? 0 : 1;
+      if (mode !== lastMode) {
+        lastMode = mode;
+        items.forEach((el, k) => setClass(el, 'is-on', k === mode));
+        setClass(mvx, 'is-v', mode === 1);
+      }
       const dk = eio(seg(T, EXIT + 0.2, EXIT + 0.42));
       disc.style.transform = `translate(${C.x}px, ${C.y}px) scale(${dk * G.discS})`;
     }
-    const ch = chapter({ stage, total: TOTAL, tl, measure, render, chainEl: sec });
-    // Nosotros: aterriza con el texto y las fotos ya a la vista (antes de pasar a Visión)
-    // (la última foto termina de abrirse en 1.22: se aterriza justo después, antes de pasar a Visión en 1.25)
-    ANCHORS.nosotros = () => ch.st.start + (1.235 / TOTAL) * (ch.st.end - ch.st.start);
-    // Un clic (o flecha) en Misión/Visión desplaza la página hasta ese momento: el scroll manda
-    if (mP1 && mP2) {
-      MV.pick = (i, focus) => {
-        const st = ch.st, t = i ? MV_B + 0.25 : MV_A - 0.25;
-        const y = st.start + (t / TOTAL) * (st.end - st.start);
-        const lenis = window.moodLenis;
-        if (lenis) lenis.scrollTo(y, { duration: 0.9 }); else window.scrollTo({ top: y, behavior: 'smooth' });
-        if (focus) MV.tabs[i].focus({ preventScroll: true });
-      };
-    }
+    ch = chapter({ stage, total: TOTAL, tl, measure, render, chainEl: sec });
+    // Nosotros: aterriza con el título y Misión/Visión ya a la vista, antes de que se enciendan
+    ANCHORS.nosotros = () => ch.st.start + (0.8 / TOTAL) * (ch.st.end - ch.st.start);
   }
 
   /* =========================================================
@@ -1146,7 +1166,7 @@
       G.slot = items.map((li) => { const r = rel(li, stage); return { x: r.x + r.w / 2, y: r.y + r.h / 2 }; });
       const dist = G.slot.map((p) => Math.hypot(p.x - G.c.x, p.y - G.c.y)), dmax = Math.max(...dist) || 1;
       G.near = dist.map((d) => d / dmax);
-      // la brújula: centro, tamaño y el anillo donde viven los 28 puntos
+      // la brújula: centro, tamaño y el anillo donde viven los puntos (uno por marca)
       const cpEl = $('.cp'), cst = $('.compass-stage');
       const cr = cpEl && cst ? rel(cpEl, cst) : { x: G.W / 2 - 300, y: G.H / 2 - 300, w: 600, h: 600 };
       const cx = cr.x + cr.w / 2, cy = cr.y + cr.h / 2, cs = cr.w;
@@ -1212,8 +1232,9 @@
     const stage = $('.compass-stage', sec), svg = $('.cp-svg', stage), NS = 'http://www.w3.org/2000/svg';
     const dotsG = $('.cp-dots', svg), ticksG = $('.cp-ticks', svg), spin = $('.cp-spin', svg);
     if (!dotsG.childElementCount) {
-      for (let j = 0; j < 28; j++) {
-        const a = -Math.PI / 2 + (j * TAU) / 28, c = document.createElementNS(NS, 'circle');
+      const nDots = document.querySelectorAll('.brands .bd').length || 28; // un punto por marca
+      for (let j = 0; j < nDots; j++) {
+        const a = -Math.PI / 2 + (j * TAU) / nDots, c = document.createElementNS(NS, 'circle');
         c.setAttribute('cx', (Math.cos(a) * 470).toFixed(2)); c.setAttribute('cy', (Math.sin(a) * 470).toFixed(2)); c.setAttribute('r', '7');
         dotsG.appendChild(c);
       }
@@ -1274,7 +1295,7 @@
     function render(now, dt) {
       const T = tl.time(), k = seg(T, 0.6, 1.2);
       if (ch.active && lastTheme !== 'light') { setTheme('light'); lastTheme = 'light'; } else if (!ch.active) lastTheme = '';
-      // los 28 puntos (las marcas) orbitan despacio una vez armada la brújula
+      // los puntos (las marcas) orbitan despacio una vez armada la brújula
       spinA = (spinA + dt * 5 * k) % 360;
       spin.setAttribute('transform', `rotate(${(spinA * k).toFixed(3)})`);
       let goal = target;
@@ -1351,6 +1372,7 @@
       const ext = window.MOOD_EXT || {};
       ext.intro?.(core, motion);
       buildServices(motion);
+      ext.portfolio?.(core, motion);
       ext.history?.(core, motion);
       buildTeam(motion);
       buildBrands(motion);

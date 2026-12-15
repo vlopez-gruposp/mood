@@ -59,6 +59,20 @@
   /* ---------- Menú móvil ---------- */
   const menuBtn = document.querySelector('.nav-burger');
   const menu = document.querySelector('.mobile-menu');
+  /* marca la sección visible en el menú (palabra verde + flecha) */
+  function markCurrent() {
+    const links = [...menu.querySelectorAll('.mm-nav a')];
+    let cur = links[0];
+    for (const a of links) {
+      const el = document.querySelector(a.getAttribute('href'));
+      if (el && el.getBoundingClientRect().top <= innerHeight * 0.5) cur = a;
+    }
+    links.forEach((a) => a.toggleAttribute('aria-current', a === cur));
+    cur?.setAttribute('aria-current', 'true');
+  }
+  const clockEl = menu?.querySelector('.mm-time');
+  const fmt = new Intl.DateTimeFormat('es-PE', { timeZone: 'America/Lima', hour: '2-digit', minute: '2-digit', hour12: false });
+  function tick() { if (clockEl) clockEl.textContent = fmt.format(new Date()) + ' ·'; }
   function setMenu(open) {
     if (!menu) return;
     root.classList.toggle('menu-open', open);
@@ -66,12 +80,21 @@
     menu.setAttribute('aria-hidden', String(!open));
     menu.inert = !open;
     window.moodLenis?.[open ? 'stop' : 'start']();
+    if (open) markCurrent();
+    // hora local de las oficinas (las tres comparten UTC-5), viva mientras el menú está abierto
+    clearInterval(setMenu.clock);
+    if (open) { tick(); setMenu.clock = setInterval(tick, 15000); }
     if (open) menu.querySelector('a')?.focus({ preventScroll: true });
   }
   menuBtn?.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
   menu?.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { setMenu(false); menuBtn?.focus(); } });
   if (menu) menu.inert = true;
+  // el menú solo existe bajo 1024px: si la ventana se agranda con el menú abierto, se cierra y se libera el scroll
+  const deskMq = matchMedia('(min-width: 1024px)');
+  const onDesk = () => { if (deskMq.matches && root.classList.contains('menu-open')) setMenu(false); };
+  deskMq.addEventListener?.('change', onDesk);
+  addEventListener('resize', onDesk, { passive: true });
 
   /* ---------- Cursor: M + punto verde (solo puntero fino y sin movimiento reducido) ----------
      El punto es la punta del puntero y casi no se retrasa; la M lo sigue con más inercia.
