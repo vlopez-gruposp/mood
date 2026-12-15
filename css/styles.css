@@ -1642,6 +1642,13 @@ html:not(.js) .hw-q, html:not(.js) .hw-tag, html:not(.js) .hw-dot { display: non
 @media (hover: hover) and (pointer: fine) { .cp-w a:hover { color: var(--lime); } }
 .cp-s { top: calc(50% + var(--cs) * 0.4); display: grid; gap: 4px; justify-items: center; text-align: center; padding: 0.6em 1.1em; border-radius: 22px; background: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.08em; white-space: nowrap; }
 .cp-s small { font-family: var(--font-body); font-weight: 400; font-size: 0.72rem; letter-spacing: 0; opacity: 0.55; }
+/* web: redes y ciudades un punto más grandes para que se lean de un vistazo */
+@media (min-width: 768px) {
+  .cp-w { font-size: 1.02rem; gap: 11px; padding: 0.8em 1em; }
+  .cp-ic { width: 1.3em; height: 1.3em; }
+  .cp-s { font-size: 0.98rem; gap: 5px; }
+  .cp-s small { font-size: 0.8rem; }
+}
 @media (max-width: 767px) {
   .compass-stage { --cs: min(94vw, 50svh); }
   .cp { top: calc(var(--navh) + 3svh); translate: -50% 0; }
