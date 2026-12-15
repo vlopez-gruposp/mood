@@ -1599,7 +1599,11 @@ html:not(.js) .hw-q, html:not(.js) .hw-tag, html:not(.js) .hw-dot { display: non
 .cp-e { left: calc(50% + var(--cs) * 0.4); --bg: var(--lime); --fg: var(--ink); white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) { .cp-e:hover { --bg: var(--paper); --fg: var(--ink); } }
 .cp-w { left: calc(50% - var(--cs) * 0.4); display: grid; gap: 4px; justify-items: center; padding: 0.7em 0.9em; border-radius: 22px; background: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 0.85rem; }
-.cp-w a { transition: color 200ms ease; }
+.cp-w { justify-items: start; gap: 8px; }
+.cp-w a { display: inline-flex; align-items: center; gap: 0.6em; transition: color 200ms ease, transform 160ms var(--ease-out), box-shadow 200ms ease; }
+.cp-w a:active { transform: scale(0.96); }
+.cp-ic { flex: none; width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.cp-ic-f { fill: currentColor; stroke: none; }
 @media (hover: hover) and (pointer: fine) { .cp-w a:hover { color: var(--lime); } }
 .cp-s { top: calc(50% + var(--cs) * 0.4); display: grid; gap: 4px; justify-items: center; text-align: center; padding: 0.6em 1.1em; border-radius: 22px; background: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.08em; white-space: nowrap; }
 .cp-s small { font-family: var(--font-body); font-weight: 400; font-size: 0.72rem; letter-spacing: 0; opacity: 0.55; }
@@ -1609,7 +1613,11 @@ html:not(.js) .hw-q, html:not(.js) .hw-tag, html:not(.js) .hw-dot { display: non
   .cp-n { top: calc(var(--navh) + 3svh + var(--cs) * 0.1); }
   .cp-s { top: auto; bottom: calc(18px + env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; justify-items: center; text-align: center; padding: 0; background: none; max-width: calc(100% - 2 * var(--pad)); white-space: normal; }
   .cp-e { left: 50%; top: calc(var(--navh) + 6svh + var(--cs)); translate: -50% 0; }
-  .cp-w { left: 50%; top: calc(var(--navh) + 6svh + var(--cs) + 70px); translate: -50% 0; display: flex; gap: 18px; padding: 0; background: none; }
+  /* redes: solo iconos, a media distancia entre "Hablemos" y el pie para que respiren */
+  .cp-w { left: 50%; top: calc((var(--navh) + 6svh + var(--cs) + 56px + 100svh - 70px - env(safe-area-inset-bottom)) / 2 - 23px); translate: -50% 0; display: flex; gap: 14px; padding: 0; background: none; }
+  .cp-w a { justify-content: center; width: 46px; height: 46px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(244, 244, 244, 0.2); }
+  .cp-ic { width: 20px; height: 20px; }
+  .cp-wt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .cp-sat span { font-size: 0.62rem; padding: 0.38em 0.8em 0.38em 0.6em; }
   .cp-text text { font-size: 26px; }
 }
@@ -1695,6 +1703,17 @@ html:not(.js) .hw-q, html:not(.js) .hw-tag, html:not(.js) .hw-dot { display: non
 .talk-foot { display: grid; gap: 8px; }
 .talk-submit { width: 100%; justify-content: center; }
 .talk-status { font-size: 0.85rem; color: #c0321f; min-height: 1em; }
+/* Pantallas de escritorio más altas que 768 px: el panel crece con la pantalla (aire entre campos y un
+   mensaje más amplio) para ocupar ~85 % del alto en vez de quedarse en ~2/3. El ancho no cambia. */
+@media (min-width: 768px) and (min-height: 769px) {
+  .talk { --tx: clamp(0px, 100svh - 768px, 360px); }
+  .talk-inner { gap: calc(18px + var(--tx) * 0.05); padding: calc(28px + var(--tx) * 0.06) calc(26px + var(--tx) * 0.02) calc(24px + var(--tx) * 0.05); }
+  .talk-form { gap: calc(14px + var(--tx) * 0.04); }
+  .talk-form .field { gap: calc(8px + var(--tx) * 0.012); }
+  .talk-form .input { padding-block: calc(13px + var(--tx) * 0.02); }
+  .talk-form .textarea { min-height: calc(110px + var(--tx) * 0.32); }
+  .talk-title { font-size: calc(2.6rem + var(--tx) * 0.02); }
+}
 
 /* Confirmación: mismo panel, crossfade con blur entre estados */
 .talk-form, .talk-done { transition: opacity 220ms ease, filter 220ms ease, transform 300ms var(--ease-out); }

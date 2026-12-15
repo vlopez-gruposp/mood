@@ -141,10 +141,16 @@
     function pose(c, slot, fan) {
       const sd = slot % 2 ? -1 : 1, d = Math.ceil(slot / 2);
       if (c.posters) {
-        const o = slot ? sd * d : 0;
-        return [o * 104 * fan, 0, o * (6 * fan + 3 * (1 - fan)), lerp(0.94, 1, fan) * (slot ? 1 : lerp(1, 1.05, fan))];
+        // en móvil los tres afiches se achican un poco para caber enteros en el ancho
+        const o = slot ? sd * d : 0, k = G.mob ? 0.86 : 1;
+        return [o * 104 * k * fan, 0, o * (6 * fan + 3 * (1 - fan)), k * lerp(0.94, 1, fan) * (slot ? 1 : lerp(1, 1.05, fan))];
       }
       if (!slot) return [0, 0, 0, 1];
+      // en móvil no caben a los lados: suben a una fila de miniaturas sobre la principal (enteras, sin cortes)
+      if (G.mob) {
+        const k = 0.46, up = G.vf.h * (1 + k) / 2 + G.vf.h * 0.22;
+        return [sd * 24.6 * fan + slot * 3 * (1 - fan), -up * fan - slot * 8 * (1 - fan), sd * 1.5 * fan, lerp(0.96, k, fan)];
+      }
       return [sd * d * (G.mob ? 16 : 34) * fan + slot * 3 * (1 - fan), -slot * 8 * (1 - fan), sd * 6 * fan, lerp(0.96, G.mob ? 0.9 : 0.8, fan)];
     }
     // tocar una imagen de atrás: pasa al frente y la que estaba al frente toma su lugar

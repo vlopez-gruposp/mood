@@ -1261,7 +1261,13 @@
     gsap.set(mdot, { opacity: 0, scale: 0.4, transformOrigin: '50% 50%' });
     gsap.set(needle, { autoAlpha: 0 });
     gsap.set(sats, { autoAlpha: 0 });
+    // GSAP lee el `translate: -50%` del CSS al tomar control del transform; con la transición de transform
+    // de los botones esa lectura salía vacía y "Hablemos" / "Volver al inicio" quedaban descentrados.
+    pts.forEach((el) => { el.style.transition = 'none'; });
+    gsap.set(pts, { clearProps: 'transform,translate' });
     gsap.set(pts, { autoAlpha: 0, y: 12 });
+    void stage.offsetWidth;
+    pts.forEach((el) => { el.style.transition = ''; });
 
     const TOTAL = 1.4;
     const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
