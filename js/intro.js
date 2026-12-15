@@ -348,7 +348,13 @@
     function measure() {
       const sr = stage.getBoundingClientRect();
       const md = $('.mood-dot', qInk);
+      // se mide sin el desplazamiento/escala que ya le puso render(): si no, cada nueva medición
+      // (al recargar, cargar fuentes o cambiar el tamaño) arrastraba la anterior y la pregunta
+      // aparecía corrida a la derecha y abajo en el relevo con el inicio
+      const prevT = qInk.style.transform;
+      qInk.style.transform = 'none';
       const r = md ? md.getBoundingClientRect() : sr;
+      qInk.style.transform = prevT;
       G.W = sr.width; G.H = sr.height;
       // la pregunta del inicio vive en otro escenario (su ancho puede excluir la barra de scroll):
       // se desplaza esta copia para que coincida al píxel en el relevo
