@@ -812,7 +812,31 @@ html:not(.js) .hw-q, html:not(.js) .hw-tag, html:not(.js) .hw-dot { display: non
 .ui-ic { display: grid; place-items: center; padding: 0.4cqw !important; }
 .ui-ic svg { width: max(12px, 1.6cqw); height: auto; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .ui-gear svg { animation: ui-gear 4s linear infinite; }
-@media (max-width: 767px) { .ui-crm { left: 2%; top: 64%; } .ui-erp { left: 20%; top: 64%; } .ui-auto { left: 38%; top: 78%; } }
+/* Móvil: la interfaz se ajusta al alto libre y las etiquetas se reparten en filas arriba y abajo de ella,
+   con distancias fijas para que no se pisen; los "años de éxito" quedan abajo con su propio espacio. */
+@media (max-width: 767px) {
+  .sv-soft { --t: 58px; --b: 44px; --s: 54px; --free: calc(100cqh - var(--t) - var(--b) - var(--s)); --uw: min(76cqw, calc(var(--free) * 16 / 11)); }
+  .sv-soft .ui { width: var(--uw); top: calc(var(--t) + (var(--free) - var(--uw) * 11 / 16) / 2); translate: -50% 0; }
+  .ui-chip { gap: 5px; padding: 3px 9px 3px 3px; font-size: 10.5px; }
+  .ui-chip b { font-size: 9px; padding: 2px 5px; }
+  .ui-ic { padding: 3px !important; }
+  .ui-ic svg { width: 11px; }
+  .ui-tag { font-size: 10px; padding: 2px 7px; }
+  .ui-ph-buy { font-size: 7.5px; gap: 3px; }
+  /* filas centradas en la interfaz: no dependen de su ancho */
+  .ui-ds { left: auto; right: calc(50% + 5px); top: -56px; }
+  .ui-code { left: calc(50% + 5px); top: -56px; }
+  .ui-tag-web { top: -24px; }
+  .ui-tag-app { right: -6%; top: -27px; }
+  .ui-crm { left: 3%; top: 64%; }
+  .ui-erp { left: calc(3% + 64px); top: 64%; }
+  .ui-api { left: auto; right: calc(50% + 4px); top: calc(100% + 10px); }
+  .ui-auto { left: calc(50% + 4px); top: calc(100% + 10px); }
+  .ui-wires { display: none; } /* las líneas unen las posiciones de escritorio */
+}
+/* pantallas muy bajas: no hay alto para la cifra sin amontonar; la interfaz se queda con el espacio */
+@media (max-width: 767px) and (max-height: 700px) { .sv-soft { --s: 0px; } .sv-soft .sv-stat, .sv-soft .ui-tag { display: none; } }
+
 /* escritorio: los chips flotan un poco más lejos de la ventana */
 @media (min-width: 1024px) {
   .ui-code { left: 76%; top: -8%; }
@@ -899,6 +923,8 @@ html:not(.js) .hw-q, html:not(.js) .hw-tag, html:not(.js) .hw-dot { display: non
 .mk-search b { height: 1.3cqmin; width: 82%; border-radius: 99px; background: #1f3cbf; opacity: 0.8; }
 .mk-search i { height: 0.8cqmin; border-radius: 99px; background: rgba(7, 7, 7, 0.16); }
 .mk-search i + i { width: 70%; }
+/* la etiqueta es más ancha que el anuncio: se alinea a su borde derecho para no salirse de la pantalla */
+.mk-search .mk-tag { left: auto; right: 0; translate: none; }
 .mk-story { left: 7%; bottom: 16%; display: grid; justify-items: center; gap: 0.8cqmin; }
 .mk-av { position: relative; width: 12cqmin; aspect-ratio: 1; border-radius: 50%; padding: 0.6cqmin; background: conic-gradient(var(--lime), #6f8a00, var(--lime)); }
 /* Influencer: una transmisión en vivo (sin rostros) con reacciones que suben */
@@ -1017,6 +1043,7 @@ html:not(.js) .hw-q, html:not(.js) .hw-tag, html:not(.js) .hw-dot { display: non
   .mk-search { right: 0; top: 14%; width: 27cqmin; }
   .mk-post { left: 0; }
   .mk-story { left: 3%; bottom: 25%; }
+  .mk-story .mk-tag { left: 0; translate: none; } /* centrada se salía por la izquierda */
   .mk-board { right: 0; bottom: 25%; width: 27cqmin; }
   .mk-tag { font-size: clamp(0.56rem, 1.75cqmin, 0.8rem); }
 }
