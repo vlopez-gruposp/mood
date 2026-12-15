@@ -685,7 +685,9 @@
     // 04 → 05: la marca se recoge en la M y la M se abre como pantalla
     at(9.1, 0.25, [tile, lIso, word, lLogo, stamp, founded, lVis, pal, type, lDesign, card, app, pattern, head], { autoAlpha: 0, ease: 'power2.in' });
     at(9.1, 0.35, M, { ...MV, ease: 'power3.inOut' });
-    at(10.0, 0.01, brand, { autoAlpha: 0, ease: 'none' });
+    // la M de marca se apaga justo cuando la M del video (misma forma, encima) empieza a crecer;
+    // si seguía visible, asomaba detrás entre las elipses agrandadas
+    at(9.5, 0.01, brand, { autoAlpha: 0, ease: 'none' });
     // 05 · Video
     at(9.95, 0.2, hud, { autoAlpha: 1 });
     at(11.22, 0.15, hud, { autoAlpha: 0 });
